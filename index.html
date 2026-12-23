@@ -269,22 +269,137 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
   .nav-links{display:none}
 }
 @media(max-width:720px){
-  nav{gap:16px;padding:14px 18px}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:16px}
+  section[id]{scroll-margin-top:122px}
+
+  /* nav: brand + talk on row one, links visible on row two */
+  nav{flex-wrap:wrap;gap:2px 14px;padding:12px 18px 8px;
+    background:rgba(6,3,5,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,247,248,.09)}
   .brand{font-size:1.2rem}
   .avail{display:none}
-  .talk{padding:10px 17px}
-  .stage{padding-bottom:92px}
-  .stage h1,.stage .big{font-size:16.5vw}
+  .talk{padding:10px 17px;min-height:44px;font-size:.9rem}
+  .nav-links{display:flex;order:3;width:100%;gap:6px;justify-content:space-between}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;font-size:.9rem;color:#e8d5db}
+
+  /* hero: shorter scroll, type that fits the screen, stronger shade for legibility */
+  .hero-scroll{height:285svh}
+  .hero-shade{background:
+    linear-gradient(to bottom,rgba(6,3,5,.62),transparent 24%,transparent 40%,rgba(6,3,5,.88) 78%,rgba(6,3,5,.97) 100%),
+    linear-gradient(to right,rgba(6,3,5,.45),transparent 55%)}
+  .stage{padding:0 20px 96px}
+  .stage .kicker{margin-bottom:14px;letter-spacing:.16em}
+  .stage .kicker:before{width:32px}
+  .stage h1,.stage .big{font-size:13.8vw;line-height:.96;max-width:100%;
+    text-shadow:0 2px 28px rgba(0,0,0,.6)}
+  .stage .big .outline{-webkit-text-stroke-width:1.4px}
+  .stage p{font-size:1rem;line-height:1.55;margin-top:16px;max-width:32em;
+    text-shadow:0 1px 16px rgba(0,0,0,.75)}
+  .cta{gap:10px;margin-top:24px;flex-wrap:nowrap}
+  .cta .btn{flex:1 1 0;justify-content:center;text-align:center;
+    padding:14px 10px;min-height:52px;font-size:.95rem;gap:8px}
   .hero-rail{display:none}
-  .hero-hud{left:20px;right:20px}
+  .hero-hud{left:20px;right:20px;bottom:24px}
   .hero-hud .mid,.frame-count{display:none}
-  section{padding-top:82px}
-  .projects{grid-template-columns:1fr}
+
+  .marquee{padding:16px 0}
+  .marquee span{font-size:1.15rem;padding:0 18px}
+
+  /* sections: tighter rhythm, headings sized to the viewport */
+  section{padding:72px 20px 14px}
+  .sec-head{gap:16px;margin-bottom:36px}
+  .sec-label{margin-bottom:16px;letter-spacing:.16em}
+  .sec-label:before{width:32px}
+  h2{font-size:clamp(2.1rem,10.5vw,3rem);line-height:1.02;overflow-wrap:break-word}
+  .sec-head p{font-size:1rem;line-height:1.6}
+
+  /* about */
+  .about-grid{gap:32px}
+  .about-photo{aspect-ratio:.95;border-radius:18px}
+  .about-photo img{object-position:50% 8%}
+  .about-photo figcaption{left:12px;right:12px;bottom:12px;padding:12px 14px;
+    font-size:.62rem;letter-spacing:.14em;flex-wrap:wrap}
+  .about-copy p{font-size:1.02rem;line-height:1.65}
+  .roles{gap:8px;margin-top:22px}
+  .role{padding:10px 16px;font-size:.88rem;min-height:44px}
+  .facts{grid-template-columns:1fr 1fr;margin-top:28px;border-radius:16px}
+  .fact{padding:18px}
+  .fact span{letter-spacing:.14em}
+  .fact b{font-size:.96rem}
+
+  /* stats */
   .stats{grid-template-columns:1fr 1fr}
-  .facts{grid-template-columns:1fr 1fr}
-  .flow,.palette{grid-template-columns:1fr}
-  .swatch{min-height:170px}
-  #motionBtn{right:12px;padding:10px 12px}
+  .stat{padding:28px 20px 32px}
+  .stat b{font-size:2.3rem}
+  .stat span{font-size:.92rem;line-height:1.5;margin-top:10px}
+
+  /* projects: badges stacked so they never collide */
+  .projects{grid-template-columns:1fr;gap:18px}
+  .card{border-radius:20px}
+  .card-visual,.card:not(.wide) .card-visual{aspect-ratio:16/10}
+  .card-tag{top:12px;left:12px;padding:7px 11px;font-size:.6rem;letter-spacing:.13em}
+  .card-win{top:52px;left:12px;right:auto;padding:7px 11px;font-size:.6rem;letter-spacing:.13em}
+  .card-body{padding:24px 20px 28px}
+  .card-body h3{font-size:1.9rem;line-height:1.05}
+  .card-body p{font-size:1rem;line-height:1.62;margin:14px 0 20px}
+  .tags span{padding:7px 12px;font-size:.8rem}
+  .pubs{margin-top:18px;border-radius:20px}
+  .pub-btn{padding:22px 20px;gap:14px}
+  .pub-btn .t{font-size:1.45rem;line-height:1.08}
+  .pub-btn .badge{display:block;width:fit-content;margin:10px 0 0}
+  .pub-btn .arr{font-size:1.3rem}
+  .pub-detail{padding:0 20px 26px;font-size:1rem;line-height:1.62}
+
+  /* workflow + palette + stack */
+  .flow{grid-template-columns:1fr;gap:14px}
+  .step{padding:26px 22px 30px;border-radius:18px}
+  .step .num{font-size:2.6rem}
+  .step h3{font-size:1.3rem;margin:28px 0 10px}
+  .step p{line-height:1.6}
+  .palette{grid-template-columns:1fr 1fr;gap:14px}
+  .swatch{min-height:150px;padding:20px;border-radius:18px}
+  .swatch b{font-size:1.28rem}
+  .stack{margin-top:14px;padding:26px 20px;gap:26px;border-radius:18px}
+  .stack p{line-height:1.8}
+
+  /* proof */
+  .proof{gap:14px}
+  .proof-card{padding:26px 22px 30px;border-radius:18px}
+  .proof-card .mark{font-size:2.2rem}
+  .proof-card h3{font-size:1.3rem;margin:18px 0 9px}
+  .proof-card p{line-height:1.6}
+
+  /* journey */
+  .journey-grid{gap:32px}
+  .journey-left p{font-size:1rem;line-height:1.65;margin-top:0}
+  .route-chip{padding:12px 18px;font-size:.92rem;flex-wrap:wrap}
+  .tl{padding:2px 0 36px 30px}
+  .tl h3{font-size:1.45rem}
+  .tl p{font-size:1rem;line-height:1.62}
+
+  /* contact + footer */
+  .contact{padding-bottom:80px}
+  .contact h2{font-size:clamp(2.55rem,13vw,4rem);line-height:1}
+  .contact p{font-size:1.02rem;line-height:1.65;margin-top:22px}
+  .contact-btns{flex-direction:column;align-items:stretch;gap:12px;margin-top:30px;
+    max-width:420px;margin-left:auto;margin-right:auto}
+  .contact-btns .btn{justify-content:center;padding:16px 12px;font-size:.96rem;overflow-wrap:anywhere}
+  .copy{width:100%}
+  footer{margin:0 20px;padding:24px 0 96px;flex-direction:column;gap:10px;
+    font-size:.62rem;letter-spacing:.14em}
+  footer a{padding:6px 0}
+
+  #motionBtn{right:12px;padding:10px 12px;font-size:.6rem}
+}
+@media(max-width:400px){
+  .facts{grid-template-columns:1fr}
+  .fact{padding:16px 18px}
+  .palette{grid-template-columns:1fr 1fr}
+  .swatch{min-height:132px;padding:16px}
+  .swatch b{font-size:1.12rem}
+  .nav-links a{font-size:.86rem}
+  .talk{padding:9px 14px}
 }
 </style>
 </head>
@@ -683,10 +798,10 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
     ctx.fillRect(0, 0, W, H);
     if(imgReady){
       /* frame sequence feel: slow push-in, drift across, light warms up */
-      var zoom = W > H ? 1.14 - 0.16 * p : 1.32 - 0.30 * p;
+      var zoom = W > H ? 1.14 - 0.16 * p : 1.16 - 0.14 * p;
       var scale = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom;
       var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-      var driftX = (0.5 - p) * W * 0.07;
+      var driftX = (0.5 - p) * W * (W > H ? 0.07 : 0.03);
       var dx = (W - dw) / 2 + driftX;
       var dy = (H - dh) * (0.16 + 0.10 * p);
       ctx.save();
