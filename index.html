@@ -331,8 +331,10 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
     background:transparent;border-color:var(--line2);color:var(--ink)}
   #motionBtn .motion-label{display:none}
 
-  /* hero: shorter scroll, type that fits the screen, stronger shade for legibility */
-  .hero-scroll{height:285svh}
+  /* hero: short pin on phone — the three stages play over ~70svh of
+     travel, then content follows immediately. A taller pin left long
+     stretches of near-empty black between stages. */
+  .hero-scroll{height:170svh}
   .hero-shade{background:
     linear-gradient(to bottom,rgba(6,3,5,.62),transparent 24%,transparent 40%,rgba(6,3,5,.88) 78%,rgba(6,3,5,.97) 100%),
     linear-gradient(to right,rgba(6,3,5,.45),transparent 55%)}
@@ -356,6 +358,7 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
 
   /* sections: tighter rhythm, headings sized to the viewport */
   section{padding:72px 20px 14px}
+  section#about{padding-top:48px} /* first section sits right under the marquee */
   .sec-head{gap:16px;margin-bottom:36px}
   .sec-label{margin-bottom:16px;letter-spacing:.16em}
   .sec-label:before{width:32px}
@@ -434,6 +437,9 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
   footer{margin:0 20px;padding:24px 0 48px;flex-direction:column;gap:10px;
     font-size:.62rem;letter-spacing:.14em}
   footer a{padding:6px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-scroll{height:100svh} /* after the phone rule, so no pin at all */
 }
 @media(max-width:400px){
   .facts{grid-template-columns:1fr}
@@ -819,12 +825,15 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
   var imgReady = false;
   var target = 0, current = 0, rafId = null;
 
+  /* Overlapping ranges: the next stage is already fading in before the
+     current one leaves, so there is never a blank/black stretch. */
   var stages = [
-    { el: document.getElementById("stage1"), from: 0.00, peak: 0.00, to: 0.34 },
-    { el: document.getElementById("stage2"), from: 0.30, peak: 0.50, to: 0.70 },
-    { el: document.getElementById("stage3"), from: 0.66, peak: 0.86, to: 1.01 }
+    { el: document.getElementById("stage1"), from: 0.00, peak: 0.00, to: 0.40 },
+    { el: document.getElementById("stage2"), from: 0.24, peak: 0.46, to: 0.76 },
+    { el: document.getElementById("stage3"), from: 0.60, peak: 0.82, to: 1.01 }
   ];
   var rail = document.getElementById("heroRail");
+  var hud = document.querySelector(".hero-hud");
   var frameNow = document.getElementById("frameNow");
 
   function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
@@ -835,7 +844,7 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
   function stageOpacity(s, p){
     if(p <= s.from || p >= s.to) return 0;
     if(p < s.peak) return smooth(s.from, s.peak, p);
-    return 1 - smooth(s.peak + (s.to - s.peak) * 0.45, s.to, p);
+    return 1 - smooth(s.peak + (s.to - s.peak) * 0.55, s.to, p);
   }
 
   function sizeCanvas(){
@@ -882,6 +891,8 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
       s.el.style.pointerEvents = o > 0.6 ? "auto" : "none";
     });
     rail.style.transform = "scaleY(" + p + ")";
+    /* scroll cue has done its job once the last stage is up */
+    hud.style.opacity = 1 - smooth(0.84, 0.96, p);
     var frame = 1 + Math.round(p * 119);
     frameNow.textContent = ("00" + frame).slice(-3);
   }
@@ -931,7 +942,7 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
     entries.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
     });
-  }, {threshold:.12});
+  }, {threshold:.01, rootMargin:"0px 0px 18% 0px"}); /* reveal before it enters, never a blank stretch */
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 
   /* ---------- nav active ---------- */
