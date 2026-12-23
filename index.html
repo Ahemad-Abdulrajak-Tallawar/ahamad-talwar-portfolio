@@ -222,18 +222,8 @@ h2{font-weight:900;line-height:.95;letter-spacing:-.02em;font-size:clamp(2.7rem,
 .step h3{font-weight:800;font-size:1.45rem;line-height:1.12;margin:52px 0 12px;position:relative}
 .step p{color:var(--muted);margin:0;position:relative}
 
-/* palette / stack */
-.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.swatch{border-radius:22px;padding:26px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;
-  border:1px solid var(--line);transition:transform .35s}
-.swatch:hover{transform:translateY(-6px)}
-.swatch .mono{opacity:.85}
-.swatch b{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.5rem;line-height:1.05;display:block;margin-top:8px}
-.sw-mag{background:linear-gradient(160deg,#ff2a7a,#c4004f);color:#fff}
-.sw-red{background:linear-gradient(160deg,#ff3b1f,#b51a05);color:#fff}
-.sw-black{background:linear-gradient(160deg,#1c1118,#060305);color:#fff}
-.sw-grey{background:linear-gradient(160deg,#d7d7da,#9a9aa0);color:#171217}
-.stack{margin-top:18px;border:1px solid var(--line);border-radius:22px;background:var(--panel);
+/* stack */
+.stack{border:1px solid var(--line);border-radius:22px;background:var(--panel);
   padding:34px clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
 .stack h3{font-weight:800;font-size:1.2rem;margin-bottom:14px}
 .stack h3 i{font-style:normal;color:var(--mag)}
@@ -315,7 +305,7 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
 @media(max-width:1020px){
   .about-grid,.journey-grid{grid-template-columns:1fr}
   .journey-left{position:static}
-  .flow,.palette{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr 1fr}
   .proof,.stack{grid-template-columns:1fr}
   .nav-links{display:none}
 }
@@ -409,16 +399,13 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
   .pub-btn .arr{font-size:1.3rem}
   .pub-detail{padding:0 20px 26px;font-size:1rem;line-height:1.62}
 
-  /* workflow + palette + stack */
+  /* workflow + stack */
   .flow{grid-template-columns:1fr;gap:14px}
   .step{padding:26px 22px 30px;border-radius:18px}
   .step .num{font-size:2.6rem}
   .step h3{font-size:1.3rem;margin:28px 0 10px}
   .step p{line-height:1.6}
-  .palette{grid-template-columns:1fr 1fr;gap:14px}
-  .swatch{min-height:150px;padding:20px;border-radius:18px}
-  .swatch b{font-size:1.28rem}
-  .stack{margin-top:14px;padding:26px 20px;gap:26px;border-radius:18px}
+  .stack{padding:26px 20px;gap:26px;border-radius:18px}
   .stack p{line-height:1.8}
 
   /* proof */
@@ -451,9 +438,6 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
 @media(max-width:400px){
   .facts{grid-template-columns:1fr}
   .fact{padding:16px 18px}
-  .palette{grid-template-columns:1fr 1fr}
-  .swatch{min-height:132px;padding:16px}
-  .swatch b{font-size:1.12rem}
   .nav-links a{font-size:.84rem}
   .brand{font-size:1.05rem}
   .theme-btn{padding:8px 11px;font-size:.82rem;gap:6px}
@@ -697,21 +681,15 @@ body.motion-off #stage1{opacity:1!important;transform:none!important}
   </div>
 </section>
 
-<!-- PALETTE / STACK -->
+<!-- STACK -->
 <section id="stack">
   <div class="shell">
     <div class="sec-head reveal">
       <div>
-        <div class="sec-label mono">04 / Palette &amp; Stack</div>
-        <h2>Bold colours.<br/><span class="grad">Serious</span> tools.</h2>
+        <div class="sec-label mono">04 / Skills &amp; Stack</div>
+        <h2>Tools behind<br/>the <span class="grad">work.</span></h2>
       </div>
-      <p>The visual palette of this site — and the technical palette behind the work.</p>
-    </div>
-    <div class="palette">
-      <div class="swatch sw-mag reveal"><span class="mono">#FF2A7A</span><b>Magenta<br/>Energy</b></div>
-      <div class="swatch sw-red reveal" data-delay="1"><span class="mono">#FF3B1F</span><b>Signal<br/>Red</b></div>
-      <div class="swatch sw-black reveal" data-delay="2"><span class="mono">#060305</span><b>Cinematic<br/>Black</b></div>
-      <div class="swatch sw-grey reveal" data-delay="3"><span class="mono">#D7D7DA</span><b>Silver<br/>Grey</b></div>
+      <p>The technical stack behind the software, the models, and the machines.</p>
     </div>
     <div class="stack reveal">
       <div><h3><i>01</i> Software</h3><p>Java · Python · JavaScript<br/>TypeScript · Node.js<br/>FastAPI · Django</p></div>
